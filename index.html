@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#060c1a" />
-  <meta name="description" content="Đàn piano giả lập 2 quãng tám nền xanh đêm, phím trắng ngà — chơi tự do và tập theo bài hoàn toàn offline." />
+  <meta name="description" content="Đàn piano giả lập 2 quãng tám nền xanh đêm, phím trắng ngà — chế độ Bé Đô Rê Mi cầu vồng, 12 bài tập và chạy offline." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dạ Khúc Piano" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Dạ Khúc Piano — Ứng Dụng Đàn Piano Giả Lập</title>
+  <title>Dạ Khúc Piano — Đàn Piano Học & Chơi Cho Bé</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
@@ -17,23 +17,31 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Thanh tiêu đề & trạng thái ứng dụng -->
+    <!-- TopAppBar -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
         <div class="brand-text">
-          <h1>Dạ Khúc Piano</h1>
+          <div class="brand-title-row">
+            <h1>Dạ Khúc Piano</h1>
+            <span id="streak-badge" class="streak-badge is-hidden" title="Chuỗi ngày tập liên tiếp"></span>
+          </div>
           <p class="brand-subtitle">Đàn piano 2 quãng tám · Chơi & tập bài mọi lúc, không cần mạng</p>
         </div>
       </div>
 
       <div class="header-badges">
-        <div id="audio-status" class="status-pill status-idle" role="status" aria-live="polite">
+        <button id="kid-mode-btn" class="kid-mode-btn is-active" type="button" aria-pressed="true" title="Bật/tắt Chế độ Bé (Đô Rê Mi + màu cầu vồng)">
+          <span class="kid-dot" aria-hidden="true"></span>
+          <span>Chế độ Bé</span>
+        </button>
+
+        <button id="audio-status" class="status-pill status-idle" type="button" aria-live="polite" title="Chạm để bật và thử âm thanh">
           <span class="status-dot"></span>
-          <span id="audio-status-text">Bấm phím bất kỳ để bật âm thanh</span>
-        </div>
+          <span id="audio-status-text">Chạm để bật âm thanh</span>
+        </button>
 
         <button id="install-app-btn" class="install-btn" type="button">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -46,46 +54,50 @@
       </div>
     </header>
 
-    <!-- Bảng điều khiển chính -->
+    <!-- Nhắc nhẹ khi bấm thử âm thanh nhiều lần trên iPad -->
+    <div id="ipad-mute-hint" class="mute-hint-banner is-hidden" role="status">
+      <span>Không nghe tiếng trên iPad? Vuốt góc trên phải mở <strong>Trung tâm điều khiển</strong> và tắt biểu tượng <strong>Chuông Im lặng</strong> nhé.</span>
+      <button id="dismiss-mute-hint-btn" class="mini-btn" type="button">Đã hiểu</button>
+    </div>
+
+    <!-- ControlDock -->
     <section class="control-bar" aria-label="Bảng điều khiển đàn piano">
       <!-- Chọn chế độ -->
       <div class="control-group mode-group">
         <span class="control-label">Chế độ</span>
         <div class="segmented-control" role="tablist" aria-label="Chế độ chơi">
-          <button
-            id="mode-free-btn"
-            class="seg-btn is-active"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            data-mode="free"
-          >
+          <button id="mode-free-btn" class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-mode="free">
             Chơi tự do
           </button>
-          <button
-            id="mode-practice-btn"
-            class="seg-btn"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-mode="practice"
-          >
+          <button id="mode-practice-btn" class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="practice">
             Tập theo bài
+          </button>
+          <button id="mode-lesson-btn" class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="lesson">
+            Học cùng cô
+          </button>
+        </div>
+      </div>
+
+      <!-- Hiển thị phím: Nhãn nốt & Màu cầu vồng -->
+      <div class="control-group display-group">
+        <span class="control-label">Hiển thị</span>
+        <div class="display-controls">
+          <button id="label-mode-btn" class="chip-toggle" type="button" title="Đổi kiểu nhãn nốt trên phím">
+            Đô Rê Mi
+          </button>
+          <button id="rainbow-toggle-btn" class="chip-toggle is-active" type="button" aria-pressed="true" title="Bật/tắt màu cầu vồng 7 nốt">
+            Cầu vồng
           </button>
         </div>
       </div>
 
       <!-- Chuyển quãng tám -->
       <div class="control-group octave-group">
-        <span class="control-label">Quãng tám</span>
+        <span class="control-label">Quãng</span>
         <div class="octave-controls">
-          <button id="octave-down-btn" class="icon-btn" type="button" aria-label="Giảm 1 quãng tám" title="Giảm quãng tám (phím -)">
-            −
-          </button>
+          <button id="octave-down-btn" class="icon-btn" type="button" aria-label="Giảm 1 quãng tám" title="Giảm quãng tám (phím -)">−</button>
           <output id="octave-display" class="octave-readout" aria-live="polite">C4 – B5</output>
-          <button id="octave-up-btn" class="icon-btn" type="button" aria-label="Tăng 1 quãng tám" title="Tăng quãng tám (phím +)">
-            +
-          </button>
+          <button id="octave-up-btn" class="icon-btn" type="button" aria-label="Tăng 1 quãng tám" title="Tăng quãng tám (phím +)">+</button>
         </div>
       </div>
 
@@ -105,20 +117,13 @@
               <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
           </button>
-          <input
-            id="volume-slider"
-            type="range"
-            min="0"
-            max="100"
-            value="75"
-            aria-label="Điều chỉnh âm lượng"
-          />
+          <input id="volume-slider" type="range" min="0" max="100" value="75" aria-label="Điều chỉnh âm lượng" />
           <output id="volume-value" class="volume-readout">75%</output>
         </div>
       </div>
     </section>
 
-    <!-- Khu vực hiển thị trạng thái Chơi tự do / Tập theo bài -->
+    <!-- StagePanel -->
     <section class="stage-panel" aria-live="polite">
       <!-- Bảng Chơi tự do -->
       <div id="free-panel" class="mode-panel">
@@ -128,35 +133,45 @@
             <div id="active-notes-display" class="active-notes-value">Chưa bấm phím nào</div>
           </div>
           <div class="chord-hint">
-            Hỗ trợ bấm nhiều phím cùng lúc bằng bàn phím máy tính hoặc chạm đa điểm để đánh hợp âm.
+            Bật <strong>Chế độ Bé</strong> để xem nhãn Đô–Rê–Mi và dải màu cầu vồng dễ nhớ. Hỗ trợ chạm nhiều phím cùng lúc để đánh hợp âm.
           </div>
         </div>
       </div>
 
       <!-- Bảng Tập theo bài -->
       <div id="practice-panel" class="mode-panel is-hidden">
+        <!-- Bộ lọc chủ đề / cấp độ -->
+        <div class="filter-bar" role="group" aria-label="Lọc bài tập">
+          <button class="filter-pill is-active" type="button" data-filter="all">Tất cả (12)</button>
+          <button class="filter-pill" type="button" data-filter="thieu_nhi_vn">Thiếu nhi VN</button>
+          <button class="filter-pill" type="button" data-filter="mam_non">Mầm non</button>
+          <button class="filter-pill" type="button" data-filter="de">Dễ</button>
+          <button class="filter-pill" type="button" data-filter="trung_binh">Trung bình</button>
+        </div>
+
+        <!-- Danh sách bài hát -->
         <div class="song-picker-row">
-          <span class="panel-eyebrow">Chọn bài tập (7 bài)</span>
           <div id="song-selector" class="song-selector" role="listbox" aria-label="Danh sách bài hát tập đàn"></div>
         </div>
 
         <div class="practice-top">
           <div class="song-meta">
-            <span id="song-category-label" class="panel-eyebrow">Tự sáng tác · Dễ</span>
+            <span id="song-category-label" class="panel-eyebrow">Thiếu nhi VN · Mầm non</span>
             <div class="song-title-row">
-              <h2 id="song-title">Đêm Xanh Lấp Lánh</h2>
-              <span id="song-progress-text" class="progress-badge">0 / 16 nốt</span>
+              <h2 id="song-title">Kìa Con Bướm Vàng</h2>
+              <span id="song-progress-text" class="progress-badge">0 / 32 nốt</span>
               <span id="practice-record" class="record-badge is-hidden"></span>
             </div>
           </div>
 
           <div class="practice-actions">
-            <button id="preview-song-btn" class="action-btn action-secondary" type="button">
-              Nghe mẫu
-            </button>
-            <button id="restart-song-btn" class="action-btn action-primary" type="button">
-              Chơi lại
-            </button>
+            <div class="speed-group" role="group" aria-label="Tốc độ nghe mẫu">
+              <button class="speed-btn" type="button" data-speed="0.7" title="Nghe mẫu chậm cho bé">0.7×</button>
+              <button class="speed-btn is-active" type="button" data-speed="1" title="Tốc độ chuẩn">1×</button>
+              <button class="speed-btn" type="button" data-speed="1.2" title="Tốc độ nhanh">1.2×</button>
+            </div>
+            <button id="preview-song-btn" class="action-btn action-secondary" type="button">Nghe mẫu</button>
+            <button id="restart-song-btn" class="action-btn action-primary" type="button">Chơi lại</button>
           </div>
         </div>
 
@@ -173,9 +188,55 @@
 
         <div id="song-notes-strip" class="song-notes-strip" aria-label="Chuỗi nốt của bài tập"></div>
       </div>
+
+      <!-- Bảng Học cùng cô (Hướng dẫn song ngữ Việt - Anh cho bé) -->
+      <div id="lesson-panel" class="mode-panel is-hidden">
+        <div class="lesson-top-bar">
+          <div id="lesson-selector" class="song-selector" role="listbox" aria-label="Danh sách bài học cùng cô"></div>
+          <div class="lesson-lang-controls">
+            <div class="speed-group" role="group" aria-label="Ngôn ngữ hướng dẫn">
+              <button class="lang-btn is-active" type="button" data-lang="both">Việt + Anh</button>
+              <button class="lang-btn" type="button" data-lang="vi">Việt</button>
+              <button class="lang-btn" type="button" data-lang="en">English</button>
+            </div>
+            <button id="voice-coach-btn" class="chip-toggle is-active" type="button" aria-pressed="true" title="Bật hoặc tắt giọng cô Finney">
+              🔊 Giọng cô Finney
+            </button>
+            <button id="listen-hint-btn" class="chip-toggle" type="button" title="Nghe thử nốt cô đang hướng dẫn">
+              🎵 Nghe nốt mẫu
+            </button>
+            <button id="restart-lesson-btn" class="action-btn action-secondary" type="button">Học lại</button>
+          </div>
+        </div>
+
+        <div class="coach-card">
+          <div class="finney-stage">
+            <div id="finney-sparkles" class="finney-sparkles" aria-hidden="true"></div>
+            <button id="coach-avatar-btn" class="coach-avatar" type="button" title="Chạm vào cô Finney để nghe lại hướng dẫn">
+              <img id="coach-avatar-img" class="coach-avatar-img" src="icons/finney-teacher.png" alt="Cô giáo cá Finney hoạt hình dạy đàn piano" />
+            </button>
+            <span class="finney-name-tag">Cô Finney</span>
+          </div>
+          <div class="coach-content">
+            <div class="coach-meta-row">
+              <span id="lesson-title-label" class="panel-eyebrow">Bài 1 · Làm quen Đô – Rê – Mi</span>
+              <span id="lesson-progress-badge" class="progress-badge">Bước 1 / 8</span>
+              <span id="lesson-finger-badge" class="finger-badge">🖐 Ngón 1 · Ngón cái / Thumb</span>
+            </div>
+            <div id="coach-prompt-vi" class="coach-prompt-vi">Chào con! Dùng ngón cái (Ngón 1) bấm phím Đô màu đỏ đang sáng nhé.</div>
+            <div id="coach-prompt-en" class="coach-prompt-en">Hi! Use your thumb (Finger 1) to press the glowing red C key.</div>
+            <div id="coach-praise-pill" class="coach-praise-pill is-hidden"></div>
+            <div id="coach-feedback" class="coach-feedback is-hidden"></div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="lesson-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Thân đàn piano -->
+    <!-- PianoStage -->
     <main class="piano-cabinet">
       <div class="cabinet-rail">
         <div class="rail-left">
@@ -189,13 +250,13 @@
       </div>
 
       <div id="piano-scroll-area" class="piano-scroll-area">
-        <div id="piano-keyboard" class="piano-keyboard" role="group" aria-label="Bàn phím đàn piano 2 quãng tám">
-          <!-- Các phím trắng và phím đen được tạo động bởi KeyboardController -->
+        <div id="piano-keyboard" class="piano-keyboard has-rainbow" role="group" aria-label="Bàn phím đàn piano 2 quãng tám">
+          <!-- Phím trắng & đen được tạo động bởi KeyboardController -->
         </div>
       </div>
     </main>
 
-    <!-- Hướng dẫn phím tắt & trạng thái offline -->
+    <!-- Footer -->
     <footer class="app-footer">
       <div class="shortcut-row">
         <span class="shortcut-item"><strong>Quãng thấp:</strong> Z X C V B N M (trắng) · S D G H J (đen)</span>
@@ -206,7 +267,22 @@
     </footer>
   </div>
 
-  <!-- Hộp thoại hướng dẫn cài đặt PWA (khi trình duyệt không tự hiện hộp thoại cài) -->
+  <!-- CelebrationOverlay: Chúc mừng 1-3 sao khi hoàn thành bài -->
+  <div id="celebration-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+    <div class="modal-card celebration-card">
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+      <img class="celebration-finney" src="icons/finney-celebrate.png" alt="Cô Finney chúc mừng bé" />
+      <div id="celebration-stars" class="celebration-stars" aria-label="Số sao đạt được"></div>
+      <h2 id="celebration-title" class="celebration-title">Tuyệt vời quá!</h2>
+      <p id="celebration-subtitle" class="celebration-subtitle"></p>
+      <div class="celebration-actions">
+        <button id="celebration-replay-btn" class="action-btn action-secondary" type="button">Chơi lại</button>
+        <button id="celebration-next-btn" class="action-btn action-primary" type="button">Bài tiếp theo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại hướng dẫn cài đặt PWA -->
   <div id="install-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -214,9 +290,9 @@
         <button id="close-install-modal-btn" class="icon-btn" type="button" aria-label="Đóng hộp thoại">×</button>
       </div>
       <div id="install-modal-body" class="modal-body">
-        <p><strong>Trên iPhone / iPad (Safari):</strong> Mở trang qua đường dẫn HTTPS, bấm nút <em>Chia sẻ</em> ở thanh dưới rồi chọn <em>Thêm vào Màn hình chính</em>.</p>
-        <p><strong>Trên Android / Laptop (Chrome, Edge):</strong> Mở trang qua HTTPS (ví dụ GitHub Pages, Netlify Drop hoặc <code>localhost</code>), sau đó bấm lại nút <em>Cài ứng dụng</em> hoặc biểu tượng cài đặt trên thanh địa chỉ.</p>
-        <p class="modal-note">Sau khi cài, ứng dụng mở toàn màn hình như app riêng và tự lưu toàn bộ dữ liệu để dùng offline hoàn toàn miễn phí.</p>
+        <p><strong>Trên iPad / iPhone (Safari):</strong> Mở trang qua link HTTPS, bấm nút <em>Chia sẻ</em> (↑) rồi chọn <em>Thêm vào MH chính</em>.</p>
+        <p><strong>Trên Android / Laptop (Chrome, Edge):</strong> Mở trang qua HTTPS rồi bấm lại nút <em>Cài ứng dụng</em> hoặc biểu tượng cài đặt trên thanh địa chỉ.</p>
+        <p class="modal-note">Sau khi cài, ứng dụng mở toàn màn hình như app riêng và lưu toàn bộ bài tập cùng sao thưởng để dùng offline hoàn toàn miễn phí.</p>
       </div>
       <div class="modal-footer">
         <button id="confirm-install-modal-btn" class="action-btn action-primary" type="button">Đã hiểu</button>

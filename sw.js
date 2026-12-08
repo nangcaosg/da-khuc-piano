@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Dạ Khúc Piano — Service Worker (Chạy offline hoàn toàn)
+   Dạ Khúc Piano — Service Worker v10 (Cô Finney + Hiệu ứng khen thưởng tiếng Anh)
    ========================================================================== */
 
-const CACHE_NAME = "da-khuc-piano-v3";
+const CACHE_NAME = "da-khuc-piano-v11";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,22 @@ const APP_SHELL_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./icons/finney-teacher.png",
+  "./icons/finney-clap.png",
+  "./icons/finney-think.png",
+  "./icons/finney-celebrate.png",
+  "./audio/voice/cue_c.mp3",
+  "./audio/voice/cue_d.mp3",
+  "./audio/voice/cue_e.mp3",
+  "./audio/voice/cue_f.mp3",
+  "./audio/voice/cue_g.mp3",
+  "./audio/voice/cue_black.mp3",
+  "./audio/voice/cue_wrong.mp3",
+  "./audio/voice/cue_win.mp3",
+  "./audio/voice/praise_1.mp3",
+  "./audio/voice/praise_2.mp3",
+  "./audio/voice/praise_3.mp3"
 ];
 
 self.addEventListener("install", function (event) {
@@ -45,21 +60,17 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      if (cached) {
-        return cached;
-      }
-      return fetch(event.request).then(function (response) {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
-        }
+    fetch(event.request).then(function (response) {
+      if (response && response.status === 200 && response.type === "basic") {
         const clone = response.clone();
         caches.open(CACHE_NAME).then(function (cache) {
           cache.put(event.request, clone);
         });
-        return response;
-      }).catch(function () {
-        return caches.match("./index.html");
+      }
+      return response;
+    }).catch(function () {
+      return caches.match(event.request).then(function (cached) {
+        return cached || caches.match("./index.html");
       });
     })
   );
