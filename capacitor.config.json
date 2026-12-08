@@ -1,0 +1,14 @@
+{
+  "appId": "com.finneypiano.app",
+  "appName": "Finney Piano",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#060c1a",
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
