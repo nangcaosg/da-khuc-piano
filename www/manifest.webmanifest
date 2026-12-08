@@ -1,0 +1,34 @@
+{
+  "id": "./",
+  "name": "Finney Piano",
+  "short_name": "Finney Piano",
+  "description": "Finney Piano — Little fingers. Big melodies. Người bạn âm nhạc đầu tiên của bé, chơi & tập đàn offline.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060c1a",
+  "theme_color": "#060c1a",
+  "categories": ["music", "education", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
