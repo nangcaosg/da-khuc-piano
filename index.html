@@ -7,9 +7,9 @@
   <meta name="description" content="Đàn piano giả lập 2 quãng tám nền xanh đêm, phím trắng ngà — chế độ Bé Đô Rê Mi cầu vồng, 12 bài tập và chạy offline." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Dạ Khúc Piano" />
+  <meta name="apple-mobile-web-app-title" content="Finney Piano" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Dạ Khúc Piano — Đàn Piano Học & Chơi Cho Bé</title>
+  <title>Finney Piano — Little fingers. Big melodies.</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
@@ -25,10 +25,10 @@
         </div>
         <div class="brand-text">
           <div class="brand-title-row">
-            <h1>Dạ Khúc Piano</h1>
+            <h1>Finney Piano</h1>
             <span id="streak-badge" class="streak-badge is-hidden" title="Chuỗi ngày tập liên tiếp"></span>
           </div>
-          <p class="brand-subtitle">Đàn piano 2 quãng tám · Chơi & tập bài mọi lúc, không cần mạng</p>
+          <p class="brand-subtitle">Little fingers. Big melodies. · Người bạn âm nhạc đầu tiên của bé</p>
         </div>
       </div>
 
@@ -73,7 +73,10 @@
             Tập theo bài
           </button>
           <button id="mode-lesson-btn" class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="lesson">
-            Học cùng cô
+            Học cùng Finney
+          </button>
+          <button id="mode-toddler-btn" class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="toddler">
+            Bé 2–3 tuổi
           </button>
         </div>
       </div>
@@ -142,8 +145,8 @@
       <div id="practice-panel" class="mode-panel is-hidden">
         <!-- Bộ lọc chủ đề / cấp độ -->
         <div class="filter-bar" role="group" aria-label="Lọc bài tập">
-          <button class="filter-pill is-active" type="button" data-filter="all">Tất cả (12)</button>
-          <button class="filter-pill" type="button" data-filter="thieu_nhi_vn">Thiếu nhi VN</button>
+          <button class="filter-pill is-active" type="button" data-filter="all">Tất cả (10)</button>
+          <button class="filter-pill" type="button" data-filter="dan_ca_goc">Dân ca & Tự sáng tác</button>
           <button class="filter-pill" type="button" data-filter="mam_non">Mầm non</button>
           <button class="filter-pill" type="button" data-filter="de">Dễ</button>
           <button class="filter-pill" type="button" data-filter="trung_binh">Trung bình</button>
@@ -213,7 +216,7 @@
           <div class="finney-stage">
             <div id="finney-sparkles" class="finney-sparkles" aria-hidden="true"></div>
             <button id="coach-avatar-btn" class="coach-avatar" type="button" title="Chạm vào cô Finney để nghe lại hướng dẫn">
-              <img id="coach-avatar-img" class="coach-avatar-img" src="icons/finney-teacher.png" alt="Cô giáo cá Finney hoạt hình dạy đàn piano" />
+              <img id="coach-avatar-img" class="coach-avatar-img" src="icons/finney-teacher.webp" alt="Cô giáo cá Finney hoạt hình dạy đàn piano" />
             </button>
             <span class="finney-name-tag">Cô Finney</span>
           </div>
@@ -232,6 +235,20 @@
 
         <div class="progress-track" aria-hidden="true">
           <div id="lesson-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Bảng Toddler Mode (2–3 tuổi: 7 phím lớn, không chấm điểm, khám phá tự do) -->
+      <div id="toddler-panel" class="mode-panel is-hidden">
+        <div class="toddler-banner">
+          <div class="toddler-finney-wrap">
+            <img id="toddler-finney-img" class="toddler-finney-img" src="icons/finney-teacher.webp" alt="Cô Finney cùng bé 2–3 tuổi chơi đàn" />
+          </div>
+          <div class="toddler-copy">
+            <span class="panel-eyebrow">Toddler Mode · 7 phím lớn</span>
+            <div id="toddler-message" class="toddler-message">Chạm phím màu bất kỳ để tạo âm thanh cùng Finney! · Tap any colorful key to make music!</div>
+          </div>
+          <div id="toddler-note-pill" class="toddler-note-pill">🎵 Đô – Si</div>
         </div>
       </div>
     </section>
@@ -262,7 +279,7 @@
         <span class="shortcut-item"><strong>Quãng thấp:</strong> Z X C V B N M (trắng) · S D G H J (đen)</span>
         <span class="shortcut-item"><strong>Quãng cao:</strong> Q W E R T Y U (trắng) · 2 3 5 6 7 (đen)</span>
         <span class="shortcut-item"><strong>Đổi quãng:</strong> phím <code>−</code> / <code>+</code></span>
-        <span id="pwa-offline-badge" class="offline-chip">Chế độ ứng dụng PWA</span>
+        <div class="footer-right-group"><button id="open-privacy-btn" class="privacy-link-btn" type="button">Quyền riêng tư</button><span id="pwa-offline-badge" class="offline-chip">Chế độ ứng dụng PWA</span></div>
       </div>
     </footer>
   </div>
@@ -271,7 +288,7 @@
   <div id="celebration-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
     <div class="modal-card celebration-card">
       <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
-      <img class="celebration-finney" src="icons/finney-celebrate.png" alt="Cô Finney chúc mừng bé" />
+      <img class="celebration-finney" src="icons/finney-celebrate.webp" alt="Cô Finney chúc mừng bé" />
       <div id="celebration-stars" class="celebration-stars" aria-label="Số sao đạt được"></div>
       <h2 id="celebration-title" class="celebration-title">Tuyệt vời quá!</h2>
       <p id="celebration-subtitle" class="celebration-subtitle"></p>
@@ -286,7 +303,7 @@
   <div id="install-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="install-modal-title">Cài Dạ Khúc Piano thành ứng dụng</h2>
+        <h2 id="install-modal-title">Cài Finney Piano thành ứng dụng</h2>
         <button id="close-install-modal-btn" class="icon-btn" type="button" aria-label="Đóng hộp thoại">×</button>
       </div>
       <div id="install-modal-body" class="modal-body">
@@ -296,6 +313,25 @@
       </div>
       <div class="modal-footer">
         <button id="confirm-install-modal-btn" class="action-btn action-primary" type="button">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Hộp thoại Chính sách Quyền riêng tư ngay trong app (không đẩy trẻ ra trình duyệt ngoài) -->
+  <div id="privacy-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title">Quyền riêng tư · Privacy Policy</h2>
+        <button id="close-privacy-modal-btn" class="icon-btn" type="button" aria-label="Đóng hộp thoại">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>An toàn cho trẻ em (2–8 tuổi):</strong> Finney Piano (phát triển bởi <strong>Sora Nguyen</strong>) chạy hoàn toàn offline, <strong>không thu thập dữ liệu cá nhân</strong>, không yêu cầu tài khoản, không quảng cáo và không có SDK theo dõi bên thứ ba.</p>
+        <p><strong>Children's Privacy:</strong> Finney Piano (by <strong>Sora Nguyen</strong>) works offline, collects zero personal data, has no ads, no third-party tracking, and stores stars/preferences locally on your device only.</p>
+        <p class="modal-note">Liên hệ hỗ trợ / Support: <strong>nangcaosg@gmail.com</strong> · Phụ huynh có thể xóa toàn bộ dữ liệu cục bộ bất kỳ lúc nào bằng cách xóa dữ liệu ứng dụng trên thiết bị.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirm-privacy-modal-btn" class="action-btn action-primary" type="button">Đóng</button>
       </div>
     </div>
   </div>

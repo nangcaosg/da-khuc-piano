@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Dạ Khúc Piano",
-  "short_name": "Dạ Khúc Piano",
-  "description": "Đàn piano giả lập 2 quãng tám nền xanh đêm, phím trắng ngà — chơi tự do và tập theo bài hoàn toàn offline.",
+  "name": "Finney Piano",
+  "short_name": "Finney Piano",
+  "description": "Finney Piano — Little fingers. Big melodies. Người bạn âm nhạc đầu tiên của bé, chơi & tập đàn offline.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",

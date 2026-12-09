@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Dạ Khúc Piano — Service Worker v10 (Cô Finney + Hiệu ứng khen thưởng tiếng Anh)
+   Finney Piano — Service Worker v12 (WebP alpha tối ưu + dọn cache cũ)
    ========================================================================== */
 
-const CACHE_NAME = "da-khuc-piano-v11";
+const CACHE_NAME = "finney-piano-v15";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./style.css",
   "./app.js",
   "./manifest.webmanifest",
@@ -13,10 +14,10 @@ const APP_SHELL_ASSETS = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/finney-teacher.png",
-  "./icons/finney-clap.png",
-  "./icons/finney-think.png",
-  "./icons/finney-celebrate.png",
+  "./icons/finney-teacher.webp",
+  "./icons/finney-clap.webp",
+  "./icons/finney-think.webp",
+  "./icons/finney-celebrate.webp",
   "./audio/voice/cue_c.mp3",
   "./audio/voice/cue_d.mp3",
   "./audio/voice/cue_e.mp3",

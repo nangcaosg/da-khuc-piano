@@ -84,14 +84,16 @@
       });
     }
 
+    // Bộ 10 bài V1.0 đã rà soát sạch bản quyền (100% Tự sáng tác gốc & Public Domain truyền thống/cổ điển)
     const SONGS = [
       {
         id: "kia-con-buom-vang",
         title: "Kìa Con Bướm Vàng",
-        categoryKey: "thieu_nhi_vn",
-        categoryLabel: "Thiếu nhi VN",
+        categoryKey: "dan_ca_goc",
+        categoryLabel: "Dân ca · Public Domain",
         levelKey: "mam_non",
         levelLabel: "Mầm non",
+        license: "Public Domain (Frère Jacques, 18th c.)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["C4", 380], ["D4", 380], ["E4", 380], ["C4", 440],
@@ -105,48 +107,13 @@
         ])
       },
       {
-        id: "mot-con-vit",
-        title: "Một Con Vịt",
-        categoryKey: "thieu_nhi_vn",
-        categoryLabel: "Thiếu nhi VN",
-        levelKey: "mam_non",
-        levelLabel: "Mầm non",
-        recommendedBaseOctave: 4,
-        notes: buildNotes([
-          ["C4", 340], ["E4", 340], ["G4", 460],
-          ["G4", 320], ["A4", 320], ["G4", 320], ["E4", 320], ["G4", 540],
-          ["C5", 420], ["A4", 360], ["G4", 540],
-          ["E4", 320], ["D4", 320], ["E4", 320], ["G4", 480],
-          ["E4", 360], ["D4", 360], ["C4", 580],
-          ["C4", 320], ["D4", 320], ["E4", 320], ["G4", 440],
-          ["E4", 360], ["D4", 360], ["C4", 720]
-        ])
-      },
-      {
-        id: "chau-len-ba",
-        title: "Cháu Lên Ba",
-        categoryKey: "thieu_nhi_vn",
-        categoryLabel: "Thiếu nhi VN",
-        levelKey: "mam_non",
-        levelLabel: "Mầm non",
-        recommendedBaseOctave: 4,
-        notes: buildNotes([
-          ["C4", 360], ["E4", 360], ["G4", 520],
-          ["G4", 340], ["A4", 340], ["G4", 340], ["E4", 500],
-          ["D4", 360], ["E4", 360], ["G4", 500],
-          ["E4", 360], ["D4", 360], ["C4", 600],
-          ["E4", 360], ["G4", 360], ["A4", 500],
-          ["G4", 360], ["E4", 360], ["D4", 500],
-          ["E4", 360], ["D4", 360], ["C4", 720]
-        ])
-      },
-      {
         id: "bac-kim-thang",
         title: "Bắc Kim Thang",
-        categoryKey: "thieu_nhi_vn",
-        categoryLabel: "Thiếu nhi VN",
+        categoryKey: "dan_ca_goc",
+        categoryLabel: "Dân ca Nam Bộ",
         levelKey: "mam_non",
         levelLabel: "Mầm non",
+        license: "Public Domain (Vietnamese Traditional Folk)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["G4", 340], ["A4", 340], ["G4", 480],
@@ -158,30 +125,29 @@
         ])
       },
       {
-        id: "ca-nha-thuong-nhau",
-        title: "Cả Nhà Thương Nhau",
-        categoryKey: "thieu_nhi_vn",
-        categoryLabel: "Thiếu nhi VN",
-        levelKey: "de",
-        levelLabel: "Dễ",
+        id: "song-nho-cung-finney",
+        title: "Sóng Nhỏ Cùng Finney",
+        categoryKey: "dan_ca_goc",
+        categoryLabel: "Tự sáng tác",
+        levelKey: "mam_non",
+        levelLabel: "Mầm non",
+        license: "Original Composition (Finney Piano)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
-          ["G4", 360], ["E4", 360], ["G4", 480],
-          ["A4", 360], ["G4", 360], ["E4", 360], ["D4", 540],
-          ["E4", 360], ["G4", 360], ["A4", 480],
-          ["G4", 360], ["E4", 360], ["D4", 360], ["C4", 580],
-          ["C4", 340], ["D4", 340], ["E4", 420],
-          ["G4", 340], ["A4", 340], ["G4", 340], ["E4", 480],
-          ["D4", 360], ["E4", 360], ["C4", 740]
+          ["C4", 400], ["D4", 400], ["E4", 400], ["G4", 560],
+          ["E4", 400], ["D4", 400], ["C4", 580],
+          ["E4", 400], ["F4", 400], ["G4", 400], ["A4", 560],
+          ["G4", 400], ["E4", 400], ["C4", 720]
         ])
       },
       {
         id: "dem-xanh-lap-lanh",
         title: "Đêm Xanh Lấp Lánh",
-        categoryKey: "tu_sang_tac",
+        categoryKey: "dan_ca_goc",
         categoryLabel: "Tự sáng tác",
         levelKey: "mam_non",
         levelLabel: "Mầm non",
+        license: "Original Composition (Finney Piano)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["C4", 420], ["E4", 420], ["G4", 420], ["C5", 620],
@@ -191,27 +157,13 @@
         ])
       },
       {
-        id: "chuc-mung-sinh-nhat",
-        title: "Chúc Mừng Sinh Nhật",
-        categoryKey: "pho_bien",
-        categoryLabel: "Phổ biến",
-        levelKey: "de",
-        levelLabel: "Dễ",
-        recommendedBaseOctave: 4,
-        notes: buildNotes([
-          ["G4", 300], ["G4", 260], ["A4", 460], ["G4", 460], ["C5", 460], ["B4", 720],
-          ["G4", 300], ["G4", 260], ["A4", 460], ["G4", 460], ["D5", 460], ["C5", 720],
-          ["G4", 300], ["G4", 260], ["G5", 460], ["E5", 460], ["C5", 460], ["B4", 460], ["A4", 660],
-          ["F5", 300], ["F5", 260], ["E5", 460], ["C5", 460], ["D5", 460], ["C5", 780]
-        ])
-      },
-      {
         id: "ngoi-sao-nho",
         title: "Ngôi Sao Nhỏ (Twinkle)",
         categoryKey: "pho_bien",
-        categoryLabel: "Phổ biến",
+        categoryLabel: "Cổ điển thiếu nhi",
         levelKey: "mam_non",
         levelLabel: "Mầm non",
+        license: "Public Domain (Traditional French melody, 1761)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["C4", 380], ["C4", 380], ["G4", 380], ["G4", 380], ["A4", 380], ["A4", 380], ["G4", 680],
@@ -223,12 +175,29 @@
         ])
       },
       {
+        id: "chuc-mung-sinh-nhat",
+        title: "Chúc Mừng Sinh Nhật",
+        categoryKey: "pho_bien",
+        categoryLabel: "Phổ biến",
+        levelKey: "de",
+        levelLabel: "Dễ",
+        license: "Public Domain (Hill Sisters, 1893)",
+        recommendedBaseOctave: 4,
+        notes: buildNotes([
+          ["G4", 300], ["G4", 260], ["A4", 460], ["G4", 460], ["C5", 460], ["B4", 720],
+          ["G4", 300], ["G4", 260], ["A4", 460], ["G4", 460], ["D5", 460], ["C5", 720],
+          ["G4", 300], ["G4", 260], ["G5", 460], ["E5", 460], ["C5", 460], ["B4", 460], ["A4", 660],
+          ["F5", 300], ["F5", 260], ["E5", 460], ["C5", 460], ["D5", 460], ["C5", 780]
+        ])
+      },
+      {
         id: "jingle-bells",
         title: "Jingle Bells",
         categoryKey: "le_hoi",
         categoryLabel: "Lễ hội",
         levelKey: "de",
         levelLabel: "Dễ",
+        license: "Public Domain (James Lord Pierpont, 1857)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["E4", 340], ["E4", 340], ["E4", 620],
@@ -246,6 +215,7 @@
         categoryLabel: "Cổ điển",
         levelKey: "de",
         levelLabel: "Dễ",
+        license: "Public Domain (Ludwig van Beethoven, 1824)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["E4", 380], ["E4", 380], ["F4", 380], ["G4", 380],
@@ -265,6 +235,7 @@
         categoryLabel: "Cổ điển",
         levelKey: "trung_binh",
         levelLabel: "Trung bình",
+        license: "Public Domain (Ludwig van Beethoven, 1810)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["E5", 260], ["D#5", 260], ["E5", 260], ["D#5", 260], ["E5", 260],
@@ -282,6 +253,7 @@
         categoryLabel: "Cổ điển",
         levelKey: "trung_binh",
         levelLabel: "Trung bình",
+        license: "Public Domain (Johann Pachelbel, c. 1680)",
         recommendedBaseOctave: 4,
         notes: buildNotes([
           ["F#5", 460], ["E5", 460], ["D5", 460], ["C#5", 460],
@@ -1033,6 +1005,7 @@
     let baseOctave = Math.max(MIN_BASE_OCTAVE, Math.min(MAX_BASE_OCTAVE, config.initialBaseOctave || 4));
     let noteLabelMode = config.initialNoteLabelMode || "solfege"; // 'solfege' | 'scientific' | 'hidden'
     let rainbowEnabled = config.initialRainbow !== false;
+    let layoutMode = "standard"; // 'standard' (24 phím) | 'toddler' (7 phím lớn)
 
     const noteToElement = new Map();
     const shortcutToNote = new Map();
@@ -1043,6 +1016,12 @@
 
     function buildKeySpecs(startOctave) {
       const specs = [];
+      if (layoutMode === "toddler") {
+        OCTAVE_WHITE_NOTES.forEach(function (noteName, idx) {
+          specs.push({ noteId: noteName + startOctave, isBlack: false, shortcut: LOWER_WHITE_KEYS[idx] });
+        });
+        return specs;
+      }
       for (let octIndex = 0; octIndex < 2; octIndex += 1) {
         const octave = startOctave + octIndex;
         const whiteShortcuts = octIndex === 0 ? LOWER_WHITE_KEYS : UPPER_WHITE_KEYS;
@@ -1111,7 +1090,8 @@
     function render() {
       releaseAllNotes();
       container.innerHTML = "";
-      container.classList.toggle("has-rainbow", rainbowEnabled);
+      container.classList.toggle("has-rainbow", rainbowEnabled || layoutMode === "toddler");
+      container.classList.toggle("is-toddler", layoutMode === "toddler");
       noteToElement.clear();
       shortcutToNote.clear();
       noteToShortcut.clear();
@@ -1244,6 +1224,10 @@
       if (noteId) releaseNote(noteId, "kbd:" + keyChar);
     });
     global.addEventListener("blur", releaseAllNotes);
+    global.addEventListener("pagehide", releaseAllNotes);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) releaseAllNotes();
+    });
 
     render();
 
@@ -1257,7 +1241,13 @@
       },
       setRainbowEnabled: function (enabled) {
         rainbowEnabled = Boolean(enabled);
-        container.classList.toggle("has-rainbow", rainbowEnabled);
+        container.classList.toggle("has-rainbow", rainbowEnabled || layoutMode === "toddler");
+      },
+      setLayoutMode: function (nextLayout) {
+        const normalized = nextLayout === "toddler" ? "toddler" : "standard";
+        if (normalized === layoutMode) return;
+        layoutMode = normalized;
+        render();
       },
       setTargetNote: function (noteId) {
         noteToElement.forEach(function (el) { el.classList.remove("is-target"); });
@@ -1347,7 +1337,7 @@
         emit();
       },
       setMode: function (nextMode) {
-        if (nextMode !== "free" && nextMode !== "practice" && nextMode !== "lesson") return;
+        if (nextMode !== "free" && nextMode !== "practice" && nextMode !== "lesson" && nextMode !== "toddler") return;
         mode = nextMode;
         lastFeedback = null;
         emit();
@@ -1391,10 +1381,13 @@
         Thiết kế 1-1 với Cloudflare D1 (profiles, practice_progress, daily_streaks, recordings)
      ------------------------------------------------------------------------ */
   const StorageAdapter = (function () {
-    const PREFS_KEY = "da_khuc_piano_prefs_v2";
-    const FALLBACK_DATA_KEY = "da_khuc_piano_data_v2";
+    const PREFS_KEY = "finney_piano_prefs_v1";
+    const LEGACY_PREFS_KEYS = ["da_khuc_piano_prefs_v2", "da_khuc_piano_local_v1"];
+    const FALLBACK_DATA_KEY = "finney_piano_data_v1";
+    const LEGACY_DATA_KEY = "da_khuc_piano_data_v2";
     const PROFILE_ID = "local-default";
-    const DB_NAME = "DaKhucPianoDB";
+    const DB_NAME = "FinneyPianoDB";
+    const LEGACY_DB_NAME = "DaKhucPianoDB";
     const DB_VERSION = 1;
 
     let db = null;
@@ -1422,15 +1415,37 @@
 
     function loadPrefsSync() {
       try {
-        const raw = global.localStorage && global.localStorage.getItem(PREFS_KEY);
-        if (raw) {
-          memory.prefs = Object.assign({}, memory.prefs, JSON.parse(raw));
-        }
-        const rawData = global.localStorage && global.localStorage.getItem(FALLBACK_DATA_KEY);
-        if (rawData) {
-          const parsed = JSON.parse(rawData);
-          if (parsed.progress) memory.progress = parsed.progress;
-          if (parsed.streaks) memory.streaks = parsed.streaks;
+        if (global.localStorage) {
+          let raw = global.localStorage.getItem(PREFS_KEY);
+          if (!raw) {
+            for (let i = 0; i < LEGACY_PREFS_KEYS.length; i += 1) {
+              const legacyRaw = global.localStorage.getItem(LEGACY_PREFS_KEYS[i]);
+              if (legacyRaw) {
+                const legacyParsed = JSON.parse(legacyRaw);
+                const migratedPrefs = legacyParsed.prefs || legacyParsed;
+                memory.prefs = Object.assign({}, memory.prefs, migratedPrefs);
+                global.localStorage.setItem(PREFS_KEY, JSON.stringify(memory.prefs));
+                raw = "migrated";
+                break;
+              }
+            }
+          } else {
+            memory.prefs = Object.assign({}, memory.prefs, JSON.parse(raw));
+          }
+
+          let rawData = global.localStorage.getItem(FALLBACK_DATA_KEY);
+          if (!rawData) {
+            const legacyDataRaw = global.localStorage.getItem(LEGACY_DATA_KEY);
+            if (legacyDataRaw) {
+              rawData = legacyDataRaw;
+              global.localStorage.setItem(FALLBACK_DATA_KEY, legacyDataRaw);
+            }
+          }
+          if (rawData) {
+            const parsed = JSON.parse(rawData);
+            if (parsed.progress) memory.progress = parsed.progress;
+            if (parsed.streaks) memory.streaks = parsed.streaks;
+          }
         }
       } catch (err) {}
       return Object.assign({}, memory.prefs);
@@ -1502,9 +1517,60 @@
               memory.streaks[row.practice_date] = row;
             }
           });
-          readyListeners.forEach(function (cb) { cb(); });
+          migrateLegacyIndexedDB(function () {
+            readyListeners.forEach(function (cb) { cb(); });
+          });
         };
       } catch (err) {}
+    }
+
+    function migrateLegacyIndexedDB(done) {
+      if (!global.indexedDB || !db) { done(); return; }
+      try {
+        const req = global.indexedDB.open(LEGACY_DB_NAME);
+        req.onsuccess = function (event) {
+          const legacyDb = event.target.result;
+          const stores = ["practice_progress", "daily_streaks"].filter(function (s) {
+            return legacyDb.objectStoreNames.contains(s);
+          });
+          if (stores.length === 0) {
+            legacyDb.close();
+            done();
+            return;
+          }
+          const tx = legacyDb.transaction(stores, "readonly");
+          const pReq = stores.indexOf("practice_progress") !== -1 ? tx.objectStore("practice_progress").getAll() : null;
+          const sReq = stores.indexOf("daily_streaks") !== -1 ? tx.objectStore("daily_streaks").getAll() : null;
+          tx.oncomplete = function () {
+            let changed = false;
+            if (pReq && pReq.result) {
+              pReq.result.forEach(function (row) {
+                if (row.profile_id === PROFILE_ID && !memory.progress[row.song_id]) {
+                  memory.progress[row.song_id] = row;
+                  putIDB("practice_progress", row);
+                  changed = true;
+                }
+              });
+            }
+            if (sReq && sReq.result) {
+              sReq.result.forEach(function (row) {
+                if (row.profile_id === PROFILE_ID && !memory.streaks[row.practice_date]) {
+                  memory.streaks[row.practice_date] = row;
+                  putIDB("daily_streaks", row);
+                  changed = true;
+                }
+              });
+            }
+            if (changed) persistFallbackData();
+            legacyDb.close();
+            done();
+          };
+          tx.onerror = function () { legacyDb.close(); done(); };
+        };
+        req.onerror = function () { done(); };
+      } catch (err) {
+        done();
+      }
     }
 
     function putIDB(storeName, record) {
@@ -1698,9 +1764,18 @@
       closeInstallModalBtn: document.getElementById("close-install-modal-btn"),
       confirmInstallModalBtn: document.getElementById("confirm-install-modal-btn"),
       pwaOfflineBadge: document.getElementById("pwa-offline-badge"),
+      openPrivacyBtn: document.getElementById("open-privacy-btn"),
+      privacyModal: document.getElementById("privacy-modal"),
+      closePrivacyModalBtn: document.getElementById("close-privacy-modal-btn"),
+      confirmPrivacyModalBtn: document.getElementById("confirm-privacy-modal-btn"),
       modeFreeBtn: document.getElementById("mode-free-btn"),
       modePracticeBtn: document.getElementById("mode-practice-btn"),
       modeLessonBtn: document.getElementById("mode-lesson-btn"),
+      modeToddlerBtn: document.getElementById("mode-toddler-btn"),
+      toddlerPanel: document.getElementById("toddler-panel"),
+      toddlerFinneyImg: document.getElementById("toddler-finney-img"),
+      toddlerMessage: document.getElementById("toddler-message"),
+      toddlerNotePill: document.getElementById("toddler-note-pill"),
       lessonPanel: document.getElementById("lesson-panel"),
       lessonSelector: document.getElementById("lesson-selector"),
       langButtons: Array.from(document.querySelectorAll(".lang-btn")),
@@ -1778,9 +1853,33 @@
       initialVolume: typeof prefs.volume === "number" && prefs.volume > 0 ? prefs.volume : 0.75,
       initialMuted: false
     };
+    const activeEngineName = isAppleTouchDevice() ? "html5-wav-ios" : "web-audio-synth";
     const audioEngine = isAppleTouchDevice()
       ? createHtmlAudioEngine(audioOptions)
       : createAudioEngine(audioOptions);
+
+    const diagnostics = (function () {
+      const samples = [];
+      return {
+        recordLatency: function (ms) {
+          if (typeof ms !== "number" || !isFinite(ms)) return;
+          samples.push(ms);
+          if (samples.length > 50) samples.shift();
+        },
+        getStats: function () {
+          const avg = samples.length
+            ? samples.reduce(function (a, b) { return a + b; }, 0) / samples.length
+            : 0;
+          return {
+            build: "finney-piano-v14",
+            audioEngine: activeEngineName,
+            sampleCount: samples.length,
+            lastDispatchMs: samples.length ? Number(samples[samples.length - 1].toFixed(2)) : 0,
+            avgDispatchMs: Number(avg.toFixed(2))
+          };
+        }
+      };
+    })();
     const pwaController = createPWAController(dom);
 
     function stopPreview() {
@@ -1892,11 +1991,19 @@
       initialNoteLabelMode: noteLabelMode,
       initialRainbow: rainbowKeys,
       onNoteStart: function (noteId, activeNotes) {
+        const t0 = global.performance ? global.performance.now() : Date.now();
         stopPreview();
         audioEngine.playNote(noteId);
+        const dt = (global.performance ? global.performance.now() : Date.now()) - t0;
+        diagnostics.recordLatency(dt);
         updateActiveNotesUI(activeNotes);
 
-        if (practiceController.getState().mode === "lesson") {
+        const activeMode = practiceController.getState().mode;
+        if (activeMode === "toddler") {
+          handleToddlerNotePlayed(noteId);
+          return;
+        }
+        if (activeMode === "lesson") {
           handleLessonNotePlayed(noteId);
           return;
         }
@@ -2111,10 +2218,10 @@
     }
 
     const FINNEY_POSES = {
-      idle: "icons/finney-teacher.png",
-      clap: "icons/finney-clap.png",
-      think: "icons/finney-think.png",
-      celebrate: "icons/finney-celebrate.png"
+      idle: "icons/finney-teacher.webp",
+      clap: "icons/finney-clap.webp",
+      think: "icons/finney-think.webp",
+      celebrate: "icons/finney-celebrate.webp"
     };
 
     function setFinneyPose(poseKey) {
@@ -2274,23 +2381,85 @@
       }
     }
 
+    let toddlerAnimTimer = null;
+    const TODDLER_CHEERS = [
+      "You made music! · Bé vừa tạo ra âm nhạc đấy!",
+      "Yay! Beautiful sound! · Âm thanh hay quá!",
+      "Let's play together! · Cùng chơi đàn nào!",
+      "Great job! · Giỏi quá!"
+    ];
+    let toddlerCheerIdx = 0;
+
+    function handleToddlerNotePlayed(noteId) {
+      const label = NoteCatalog.formatLabel(noteId, "solfege");
+      if (dom.toddlerNotePill) {
+        dom.toddlerNotePill.textContent = "🎵 " + label;
+        dom.toddlerNotePill.style.background = NoteCatalog.getRainbowColor(noteId);
+        dom.toddlerNotePill.style.color = "#ffffff";
+      }
+      if (dom.toddlerMessage) {
+        dom.toddlerMessage.textContent = TODDLER_CHEERS[toddlerCheerIdx % TODDLER_CHEERS.length];
+        toddlerCheerIdx += 1;
+      }
+      if (dom.toddlerFinneyImg) {
+        dom.toddlerFinneyImg.src = FINNEY_POSES.clap;
+        dom.toddlerFinneyImg.classList.remove("is-happy");
+        void dom.toddlerFinneyImg.offsetWidth;
+        dom.toddlerFinneyImg.classList.add("is-happy");
+        if (toddlerAnimTimer) global.clearTimeout(toddlerAnimTimer);
+        toddlerAnimTimer = global.setTimeout(function () {
+          dom.toddlerFinneyImg.src = FINNEY_POSES.idle;
+          dom.toddlerFinneyImg.classList.remove("is-happy");
+        }, 700);
+      }
+    }
+
     function renderPracticeState(state) {
       const isFree = state.mode === "free";
       const isPractice = state.mode === "practice";
       const isLesson = state.mode === "lesson";
+      const isToddler = state.mode === "toddler";
 
       dom.modeFreeBtn.classList.toggle("is-active", isFree);
       dom.modeFreeBtn.setAttribute("aria-selected", String(isFree));
       dom.modePracticeBtn.classList.toggle("is-active", isPractice);
       dom.modePracticeBtn.setAttribute("aria-selected", String(isPractice));
-      if (dom.modeLessonBtn) {
+      if (dom.modeToddlerBtn) {
+      dom.modeToddlerBtn.addEventListener("click", function () {
+        stopPreview();
+        closeCelebration();
+        VoiceCoach.stop();
+        noteLabelMode = "solfege";
+        rainbowKeys = true;
+        keyboardController.setNoteLabelMode("solfege");
+        keyboardController.setRainbowEnabled(true);
+        keyboardController.setBaseOctave(4);
+        updateDisplayControlsUI();
+        practiceController.setMode("toddler");
+      });
+    }
+
+    if (dom.modeLessonBtn) {
         dom.modeLessonBtn.classList.toggle("is-active", isLesson);
         dom.modeLessonBtn.setAttribute("aria-selected", String(isLesson));
+      }
+      if (dom.modeToddlerBtn) {
+        dom.modeToddlerBtn.classList.toggle("is-active", isToddler);
+        dom.modeToddlerBtn.setAttribute("aria-selected", String(isToddler));
       }
 
       dom.freePanel.classList.toggle("is-hidden", !isFree);
       dom.practicePanel.classList.toggle("is-hidden", !isPractice);
       if (dom.lessonPanel) dom.lessonPanel.classList.toggle("is-hidden", !isLesson);
+      if (dom.toddlerPanel) dom.toddlerPanel.classList.toggle("is-hidden", !isToddler);
+
+      keyboardController.setLayoutMode(isToddler ? "toddler" : "standard");
+
+      if (isToddler) {
+        VoiceCoach.stop();
+        keyboardController.setTargetNote(null);
+        return;
+      }
 
       if (isLesson) {
         renderLessonState(false);
@@ -2622,6 +2791,20 @@
       if (e.target === dom.celebrationModal) closeCelebration();
     });
 
+    function closePrivacyModal() {
+      if (dom.privacyModal) dom.privacyModal.classList.add("is-hidden");
+    }
+    if (dom.openPrivacyBtn) {
+      dom.openPrivacyBtn.addEventListener("click", function () {
+        if (dom.privacyModal) dom.privacyModal.classList.remove("is-hidden");
+      });
+    }
+    if (dom.closePrivacyModalBtn) dom.closePrivacyModalBtn.addEventListener("click", closePrivacyModal);
+    if (dom.confirmPrivacyModalBtn) dom.confirmPrivacyModalBtn.addEventListener("click", closePrivacyModal);
+    if (dom.privacyModal) {
+      dom.privacyModal.addEventListener("click", function (e) { if (e.target === dom.privacyModal) closePrivacyModal(); });
+    }
+
     dom.scrollLowBtn.addEventListener("click", function () { keyboardController.scrollToSide("low"); });
     dom.scrollHighBtn.addEventListener("click", function () { keyboardController.scrollToSide("high"); });
 
@@ -2636,7 +2819,7 @@
     updateStreakUI();
     renderPracticeState(practiceController.getState());
 
-    global.DaKhucPiano = {
+    global.FinneyPiano = {
       noteCatalog: NoteCatalog,
       songRepository: SongRepository,
       lessonRepository: LessonRepository,
@@ -2644,8 +2827,10 @@
       keyboardController: keyboardController,
       practiceController: practiceController,
       storageAdapter: StorageAdapter,
-      pwaController: pwaController
+      pwaController: pwaController,
+      diagnostics: diagnostics
     };
+    global.DaKhucPiano = global.FinneyPiano;
   }
 
   if (document.readyState === "loading") {
